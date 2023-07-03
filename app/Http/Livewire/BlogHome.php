@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Http\Livewire;
+
+use App\Models\Post;
+use Livewire\Component;
+
+class BlogHome extends Component
+{
+    public function render()
+    {
+        $posts = Post::all()->take(3);
+        return view('livewire.blog-home', compact('posts'));
+    }
+}

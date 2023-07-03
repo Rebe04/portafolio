@@ -1,0 +1,18 @@
+<x-admin-layout>
+    <div class="w-full flex justify-between items-center mb-est-40">
+        <h1 class="font-work text-4xl font-bold text-est-dark capitalize">Editar Categoría {{ $postCategory->name }}</h1>
+    </div>
+    <div class="shadow rounded-lg bg-white border border-gray-200 w-full p-est-16">
+        <div class="overflow-x-scroll overflow-hidden lg:overflow-x-hidden rounded-lg m-5 flex flex-col justify-center items-center w-full">
+            {!! Form::model($postCategory, ['route' => ['admin.post-categories.update', $postCategory], 'autocomplete' => 'off', 'class' => 'w-5/12 mx-auto', 'method' => 'put']) !!}
+
+            @include('admin.post-categories.partials.form')
+
+            <div class="w-full px-3 flex justify-center">
+                {!! Form::submit('Editar Categoría', ['class' => 'w-full text-center py-est-8 cursor-pointer mt-est-8 bg-est-dark rounded-md text-white hover:bg-est-dark-three']) !!}
+            </div>
+
+            {!! Form::close() !!}
+        </div>
+    </div>
+</x-admin-layout>
