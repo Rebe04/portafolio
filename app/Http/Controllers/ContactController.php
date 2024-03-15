@@ -21,7 +21,7 @@ class ContactController extends Controller
 
         ContactRequest::create($request->all());
         $correo = new ContactUsMailable($request->all());
-        Mail::to('e.benitez@estebanbenitez.com')->send($correo);
+        // Mail::to('e.benitez@estebanbenitez.com')->send($correo);
 
         return redirect()->route('inicio')->with('info', 'Mensaje Enviado con éxito');
     }
