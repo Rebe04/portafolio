@@ -18,7 +18,7 @@
 
     @section('js')
 
-    <script src="https://cdn.ckeditor.com/ckeditor5/29.1.0/classic/ckeditor.js"></script>
+    <script src="{{ asset('js/ckeditor/build/ckeditor.js') }}"></script>
     <script src="{{ asset('vendor/jQuery-Plugin-stringToSlug-1.3/jquery.stringToSlug.min.js') }}"></script>
     <script>
         $(document).ready(function() {
