@@ -1,7 +1,6 @@
 import "./bootstrap";
 
 import Alpine from "alpinejs";
-import { CodeBlock } from "@ckeditor/ckeditor5-code-block";
 
 window.Alpine = Alpine;
 
