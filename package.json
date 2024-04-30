@@ -21,7 +21,6 @@
         "tailwindcss": "^3.1.0"
     },
     "dependencies": {
-        "@ckeditor/ckeditor5-code-block": "^41.3.1",
         "tailwind-scrollbar": "^2.1.0"
     }
 }
