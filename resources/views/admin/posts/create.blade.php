@@ -34,7 +34,8 @@
 
     @section('js')
 
-        <script src="https://cdn.ckeditor.com/ckeditor5/29.1.0/classic/ckeditor.js"></script>
+        <script src="https://cdn.ckeditor.com/ckeditor5/41.3.1/classic/ckeditor.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
 
         <script src="{{ asset('vendor/jQuery-Plugin-stringToSlug-1.3/jquery.stringToSlug.min.js') }}"></script>
         <script>
@@ -52,12 +53,9 @@
                     console.error( error );
                 } );
             ClassicEditor
-            .create( document.querySelector( '#content' ) )
-            .catch( error => {
-                console.error( error );
-            } );
-            ClassicEditor
-            .create( document.querySelector( '#principal_idea' ) )
+            .create( document.querySelector( '#content' ), {
+                extraAllowedContent: 'pre; code',
+            } )
             .catch( error => {
                 console.error( error );
             } );

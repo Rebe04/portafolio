@@ -17,12 +17,12 @@
             </div>
             <div class="my-est-40 text-justify text-gray-300 text-est-16">
                 <p class="leading-relaxed">
-                    {{ $post->content }}
+                    {!! $post->content !!}
                 </p>
             </div>
 
             <div class="bg-est-dark-two p-est-32 rounded-md">
-                <p class="text-gray-300 text-est-20"><i class="fa-solid fa-quote-left mr-est-8"></i>{{ $post->principal_idea }}</p>
+                <p class="text-gray-300 text-est-20"><i class="fa-solid fa-quote-left mr-est-8"></i>{!! $post->principal_idea !!}</p>
             </div>
             <div class="w-full p-est-16 mt-est-48">
                 <p class="text-white font-work font-bold text-est-24 text-center mb-est-24">{{ __('layout.social-links') }}</p>

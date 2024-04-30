@@ -1,13 +1,110 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Work+Sans:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Work+Sans:wght@100;200;300;400;500;600;700;800;900&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Estilo para el contenedor <pre> */
+pre {
+    background-color: #2d3253; /* Fondo oscuro para resaltar el código */
+    border: 1px solid #222746; /* Borde sutil en un tono oscuro */
+    border-left: 5px solid #fba200; /* Barra vertical en naranja para un toque de color */
+    color: #edeffd; /* Color de texto claro para mayor legibilidad */
+    overflow: auto; /* Permite la barra de desplazamiento si el contenido es muy ancho */
+    padding: 1em; /* Espaciado interno para separar el texto de los bordes */
+    margin-bottom: 1em; /* Espacio debajo del bloque para separarlo del siguiente contenido */
+    white-space: pre-wrap; /* Asegura que el texto se envuelva si es necesario */
+    word-wrap: break-word; /* Rompe las palabras largas si es necesario */
+    line-height: 1.5; /* Espaciado de línea para mejorar la legibilidad */
+    font-family: "Courier New", Courier, monospace; /* Fuente de ancho fijo para alineación de código */
+}
 
+/* Estilo para el elemento <code> dentro de <pre> */
+code {
+    display: block; /* Hace que el código sea un bloque, útil para aplicar estilos adicionales si es necesario */
+    font-size: 0.9em; /* Un tamaño de fuente más pequeño que el texto normal para diferenciar */
+}
 
-#banner-image{
-    position:relative;
+/* Resaltado opcional para ciertas palabras clave en el código, si es necesario */
+code .keyword {
+    color: #ffbe47; /* Naranja claro para palabras clave, si decides resaltarlas */
+}
+
+/* Personaliza el fondo y el texto general */
+pre[class*="language-"],
+code[class*="language-"] {
+    background-color: #2d3253; /* Fondo oscuro de tu esquema */
+    color: #edeffd; /* Texto claro de tu esquema */
+}
+
+/* Personaliza el color de los tokens como comentarios, strings, keywords, etc. */
+.token.comment,
+.token.block-comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+    color: #ffbe47; /* Naranja claro para comentarios */
+}
+
+.token.punctuation {
+    color: #edeffd; /* Texto claro */
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+    color: #00a5ef; /* Azul claro para propiedades, tags, etc. */
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+    color: #fba200; /* Naranja para strings y atributos */
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+    color: #edeffd; /* Texto claro para operadores y entidades */
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+    color: #ffbe47; /* Naranja claro para at-rules y keywords */
+}
+
+.token.function,
+.token.class-name {
+    color: #fba200; /* Naranja para funciones y nombres de clases */
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+    color: #ffbe47;
+}
+
+.token.important,
+.token.bold {
+    font-weight: bold;
+}
+
+.token.italic {
+    font-style: italic;
+}
+
+#banner-image {
+    position: relative;
 }
 
 #banner-image:before {
@@ -20,9 +117,8 @@
     height: 100%;
 }
 
-
 @media screen and (max-width: 550px) {
-    #banner-image:before{
+    #banner-image:before {
         position: absolute;
         content: "";
         right: -15px;
@@ -34,32 +130,32 @@
     }
 }
 
-.menu_side{
+.menu_side {
     -ms-overflow-style: none;
     scrollbar-width: none;
 }
 
-.body_move{
+.body_move {
     margin-left: 250px;
 }
 
-.menu_side_move{
+.menu_side_move {
     width: 250px;
 }
 
-@media screen and (max-width: 760px){
-    .body_move{
+@media screen and (max-width: 760px) {
+    .body_move {
         margin-left: 0px;
     }
 
-    .menu_side_move{
+    .menu_side_move {
         width: 80px;
         left: -80px;
     }
 }
 
 section[id] {
-    scroll-margin-top: 100px
+    scroll-margin-top: 100px;
 }
 
 html {
@@ -70,9 +166,9 @@ html {
     color: #fba200 !important;
 }
 
-.scrollbar-thin::-webkit-scrollbar{
-  width: 4px;
-  height: 3px;
+.scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 3px;
 }
 
 .glider-dot {
@@ -94,15 +190,15 @@ html {
     opacity: 1;
 }
 
-.check-input{
-display: block;
+.check-input {
+    display: block;
 }
 
 .ckeck-input:focus {
     box-shadow: 0 0 0 0 #fff !important;
 }
 
-.ckeck-est{
+.ckeck-est {
     background-color: #fff;
 }
 
@@ -115,7 +211,6 @@ display: block;
 .ckeck-est:focus {
     box-shadow: 0 0 0 0 #fff !important;
 }
-
 
 /* .wrapper .carousel {
     white-space: nowrap;

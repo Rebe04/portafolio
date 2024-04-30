@@ -34,7 +34,8 @@
 
     @section('js')
 
-        <script src="https://cdn.ckeditor.com/ckeditor5/29.1.0/classic/ckeditor.js"></script>
+        <script src="{{ asset('js/ckeditor/build/ckeditor.js') }}"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
 
         <script src="{{ asset('vendor/jQuery-Plugin-stringToSlug-1.3/jquery.stringToSlug.min.js') }}"></script>
         <script>
@@ -52,15 +53,19 @@
                     console.error( error );
                 } );
             ClassicEditor
-            .create( document.querySelector( '#content' ) )
+            .create( document.querySelector( '#content' ), {
+                codeBlock: {
+                languages: [
+                    { language: 'css', label: 'CSS' },
+                    { language: 'html', label: 'HTML' },
+                    { language: 'js', label: 'JS' }
+                    ]
+                    },
+                toolbar: [...ClassicEditor.defaultConfig.toolbar.items, 'codeBlock']
+            })
             .catch( error => {
-                console.error( error );
-            } );
-            ClassicEditor
-            .create( document.querySelector( '#principal_idea' ) )
-            .catch( error => {
-                console.error( error );
-            } );
+            console.error( error );
+            });
 
             //Cambiar imagen
             document.getElementById("file").addEventListener('change', cambiarImagen);
