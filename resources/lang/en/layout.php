@@ -21,6 +21,7 @@ return [
     'blog' => 'Blog',
     'contact' => 'Contact',
     'web-developer' => 'Web Developer',
+    'myself-main-banner' => 'Software Engineer, Full Stack Web Developer and Designer, skilled in Laravel and MERN. Passionate about the web, coding, and my work.',
     'myself' => "Myself",
     'miself-content' => 'Hello! I am <span class="text-white">Esteban Benitez</span>, a full stack web developer with <span class="text-white">more than 3 years of experience</span> carrying out projects in Laravel and other technologies focused on web development. I have a work team that has the same vision and passion as me and <span class="text-white font-medium">we are ready to make your project a reality.</span><br/><br/>I love spending my time in front of the computer developing solutions for my clients, seeing their satisfaction at the end of each project is what drives me.',
     'skill-content' => 'Throughout my career I have been working on <span class="text-white">many projects</span> that have allowed me to develop different skills:',

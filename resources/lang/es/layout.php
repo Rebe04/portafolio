@@ -21,6 +21,7 @@ return [
     'blog' => 'Blog',
     'contact' => 'Contacto',
     'web-developer' => 'Desarrollador Web',
+    'myself-main-banner' => 'Ingeniero de Sistemas, Desarrollador y Diseñador Web Full Stack, Laravel, MERN. Enamorado de la web, del código y de mi trabajo.',
     'myself' => "¿Quien Soy?",
     'miself-content' => '¡Hola! Soy <span class="text-white">Esteban Benitez</span>, desarrollador web full stack con <span class="text-white">mas de 3 años de experiencia</span> realizando proyectos en Laravel y otras tecnologías enfocadas al desarrollo web. Cuento con un equipo de trabajo que tiene la misma visión y pasión que yo y <span class="text-white font-medium">estamos listos para hacer realidad tu proyecto.</span><br/><br/><span class="text-white">Amo pasar mi tiempo frente a la computadora desarrollando soluciones para mis clientes</span>, ver su satisfacción al finalizar cada proyecto es lo que me impulsa.<br/><br/>',
     'skill-content' => 'A lo largo de mi carrera he estado trabajando en <span class="text-white">muchos proyectos</span> que me han permitido desarrollar diferentes habilidades:',

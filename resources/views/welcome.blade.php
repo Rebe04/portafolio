@@ -17,7 +17,7 @@
                 Esteban <br> Benitez.
             </h1>
             <p class="font-medium text-est-20 text-gray-400 mt-est-24 w-4/5">
-                Ingeniero de Sistemas, Desarrollador y Diseñador Web Full Stack, Laravel, MERN. Enamorado de la web, del código y de mi trabajo
+                {{ __('layout.myself-main-banner') }}
             </p>
 
             <a class="mt-est-48 border-est-0.5 capitalize border-gray-500 px-est-40 py-est-8 text-est-20 rounded-sm text-white hover:bg-est-orange hover:border-transparent" href="#about-me">
