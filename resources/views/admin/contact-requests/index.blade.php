@@ -19,7 +19,7 @@
         <h1 class="font-work text-4xl font-bold text-est-dark">solicitudes de Contacto</h1>
     </div>
     <div class="shadow rounded-lg bg-white border border-gray-200 w-full p-est-16">
-        <div class="overflow-x-scroll overflow-hidden lg:overflow-x-hidden rounded-lg m-5">
+        <div class="overflow-x-scroll scrollbar-thin scrollbar-track-est-light scrollbar-thumb-est-dark rounded-lg m-5">
             <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
                 <thead class="bg-gray-50">
                     <tr>

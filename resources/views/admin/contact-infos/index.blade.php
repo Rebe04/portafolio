@@ -20,7 +20,7 @@
         <a class="px-est-8 py-est-4 bg-est-dark hover:bg-est-dark-three text-white rounded-md" href="{{ route('admin.contact-infos.create') }}">Nueva</a>
     </div>
     <div class="shadow rounded-lg bg-white border border-gray-200 w-full p-est-16">
-        <div class="overflow-x-scroll overflow-hidden lg:overflow-x-hidden rounded-lg m-5">
+        <div class="overflow-x-scroll scrollbar-thin scrollbar-track-est-light scrollbar-thumb-est-dark rounded-lg m-5">
             <table class="w-full border-collapse bg-white text-left text-sm text-gray-500">
                 <thead class="bg-gray-50">
                     <tr>
@@ -39,15 +39,15 @@
                 <tbody class="divide-y divide-gray-100 border-t border-gray-100">
                     @if($contactInfo)
                     <tr class="hover:bg-gray-50">
-                        <td class="px-6 py-4 font-normal text-est-dark">{{ $contactInfo->id }}</td>
-                        <td class="px-6 py-4 font-normal text-est-dark">{{ $contactInfo->facebook }}</td>
-                        <td class="px-6 py-4 font-normal text-est-dark">{{ $contactInfo->instagram }}</td>
-                        <td class="px-6 py-4 font-normal text-est-dark">{{ $contactInfo->twitter }}</td>
-                        <td class="px-6 py-4 font-normal text-est-dark">{{ $contactInfo->linkedin }}</td>
-                        <td class="px-6 py-4 font-normal text-est-dark">{{ $contactInfo->github }}</td>
-                        <td class="px-6 py-4 font-normal text-est-dark">{{ $contactInfo->telefono }}</td>
-                        <td class="px-6 py-4 font-normal text-est-dark">{{ $contactInfo->whatsapp }}</td>
-                        <td class="px-6 py-4 font-normal text-est-dark" width= "10px">
+                        <td class="px-6 py-4 font-normal text-wrap text-est-dark">{{ $contactInfo->id }}</td>
+                        <td class="px-6 py-4 font-normal text-wrap text-est-dark">{{ $contactInfo->facebook }}</td>
+                        <td class="px-6 py-4 font-normal text-wrap text-est-dark">{{ $contactInfo->instagram }}</td>
+                        <td class="px-6 py-4 font-normal text-wrap text-est-dark">{{ $contactInfo->twitter }}</td>
+                        <td class="px-6 py-4 font-normal text-wrap text-est-dark">{{ $contactInfo->linkedin }}</td>
+                        <td class="px-6 py-4 font-normal text-wrap text-est-dark">{{ $contactInfo->github }}</td>
+                        <td class="px-6 py-4 font-normal text-wrap text-est-dark">{{ $contactInfo->telefono }}</td>
+                        <td class="px-6 py-4 font-normal text-wrap text-est-dark">{{ $contactInfo->whatsapp }}</td>
+                        <td class="px-6 py-4 font-normal text-wrap text-est-dark" width= "10px">
                             <a class="bg-est-dark hover:bg-est-dark-three text-white py-[6px] px-est-16 rounded-md" href="{{ route('admin.contact-infos.show', $contactInfo) }}">Ver</a>
                         </td>
                         <td class="px-6 py-4 font-normal text-est-dark" width= "10px">

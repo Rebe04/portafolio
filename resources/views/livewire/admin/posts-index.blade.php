@@ -1,5 +1,5 @@
 <div class="shadow rounded-lg bg-white border border-gray-200 w-full p-est-16">
-    <div class="overflow-x-scroll overflow-hidden lg:overflow-x-hidden rounded-lg m-5">
+    <div class="overflow-x-scroll scrollbar-thin scrollbar-track-est-light scrollbar-thumb-est-dark rounded-lg m-5">
         <div class="w-full my-est-16">
             <input wire:model="search" class="w-full rounded-md outline-0 bg-white py-3 px-6 text-base font-medium border border-est-dark-three text-est-dark ring-0 ring-inset ring-est-dark focus:ring-est-orange focus:border-est-orange focus:focus:ring-opacity-50 focus:shadow-lg placeholder-gray-300" placeholder="Ingrese el nombre de un post">
         </div>
