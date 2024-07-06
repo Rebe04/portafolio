@@ -1208,6 +1208,9 @@ select{
 .mb-est-48{
   margin-bottom: 48px;
 }
+.mb-est-8{
+  margin-bottom: 8px;
+}
 .ml-1{
   margin-left: 0.25rem;
 }
@@ -1261,6 +1264,9 @@ select{
 }
 .mr-est-32{
   margin-right: 32px;
+}
+.mr-est-4{
+  margin-right: 4px;
 }
 .mr-est-8{
   margin-right: 8px;
@@ -1517,11 +1523,11 @@ select{
 .max-w-est-max{
   max-width: 1120px;
 }
-.max-w-est-300{
-  max-width: 300px;
-}
 .flex-1{
   flex: 1 1 0%;
+}
+.flex-none{
+  flex: none;
 }
 .flex-shrink-0{
   flex-shrink: 0;
@@ -1703,14 +1709,8 @@ select{
 .overflow-hidden{
   overflow: hidden;
 }
-.overflow-scroll{
-  overflow: scroll;
-}
 .overflow-y-auto{
   overflow-y: auto;
-}
-.overflow-x-hidden{
-  overflow-x: hidden;
 }
 .overflow-y-hidden{
   overflow-y: hidden;
@@ -1749,12 +1749,23 @@ select{
   border-top-left-radius: 0.375rem;
   border-bottom-left-radius: 0.375rem;
 }
+.rounded-l-none{
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
+}
 .rounded-r-md{
   border-top-right-radius: 0.375rem;
   border-bottom-right-radius: 0.375rem;
 }
+.rounded-r-none{
+  border-top-right-radius: 0px;
+  border-bottom-right-radius: 0px;
+}
 .rounded-t-none{
   border-top-left-radius: 0px;
+  border-top-right-radius: 0px;
+}
+.rounded-tr-none{
   border-top-right-radius: 0px;
 }
 .border{
@@ -1829,6 +1840,10 @@ select{
 .border-gray-500{
   --tw-border-opacity: 1;
   border-color: rgb(107 114 128 / var(--tw-border-opacity));
+}
+.border-gray-600{
+  --tw-border-opacity: 1;
+  border-color: rgb(75 85 99 / var(--tw-border-opacity));
 }
 .border-gray-700{
   --tw-border-opacity: 1;
@@ -1990,6 +2005,9 @@ select{
 .bg-no-repeat{
   background-repeat: no-repeat;
 }
+.stroke-est-light{
+  stroke: #EDEFFD;
+}
 .object-cover{
   -o-object-fit: cover;
      object-fit: cover;
@@ -2015,6 +2033,9 @@ select{
 }
 .p-6{
   padding: 1.5rem;
+}
+.p-8{
+  padding: 2rem;
 }
 .p-est-16{
   padding: 16px;
@@ -2138,10 +2159,6 @@ select{
 .py-est-80{
   padding-top: 80px;
   padding-bottom: 80px;
-}
-.px-5{
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
 }
 .pb-1{
   padding-bottom: 0.25rem;
@@ -2519,6 +2536,10 @@ select{
   --tw-shadow-color: #EDEFFD;
   --tw-shadow: var(--tw-shadow-colored);
 }
+.outline-none{
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
 .outline-0{
   outline-width: 0px;
 }
@@ -2574,6 +2595,9 @@ select{
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
 }
+.duration-1000{
+  transition-duration: 1000ms;
+}
 .duration-150{
   transition-duration: 150ms;
 }
@@ -2597,9 +2621,6 @@ select{
 }
 .ease-out{
   transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
-}
-.scrollbar.overflow-x-hidden{
-  overflow-x: hidden;
 }
 .scrollbar.overflow-y-hidden{
   overflow-y: hidden;
@@ -2666,50 +2687,20 @@ select{
 .scrollbar-track-est-dark-three{
   --scrollbar-track: #2D3253 !important;
 }
-.scrollbar-track-inherit{
-  --scrollbar-track: inherit !important;
-}
-.scrollbar-track-est-dark{
-  --scrollbar-track: #222741 !important;
-}
 .scrollbar-track-est-light{
   --scrollbar-track: #EDEFFD !important;
-}
-.scrollbar-thumb-est-orange{
-  --scrollbar-thumb: #fba200 !important;
 }
 .scrollbar-thumb-est-dark{
   --scrollbar-thumb: #222741 !important;
 }
-.scrollbar-corner-est-blue{
-  --scrollbar-corner: #00a5ef !important;
-}
-.scrollbar-corner-est-orange{
-  --scrollbar-corner: #fba200 !important;
+.scrollbar-thumb-est-orange{
+  --scrollbar-thumb: #fba200 !important;
 }
 .scrollbar-track-rounded-full::-webkit-scrollbar-track{
   border-radius: 9999px;
 }
-.scrollbar-track-rounded-lg::-webkit-scrollbar-track{
-  border-radius: 0.5rem;
-}
 .scrollbar-thumb-rounded-full::-webkit-scrollbar-thumb{
   border-radius: 9999px;
-}
-.scrollbar-thumb-rounded-lg::-webkit-scrollbar-thumb{
-  border-radius: 0.5rem;
-}
-.scrollbar-thumb-rounded-2xl::-webkit-scrollbar-thumb{
-  border-radius: 1rem;
-}
-.scrollbar-w-fit::-webkit-scrollbar{
-  width: fit-content;
-}
-.scrollbar-w-5::-webkit-scrollbar{
-  width: 1.25rem;
-}
-.scrollbar-h-5::-webkit-scrollbar{
-  height: 1.25rem;
 }
 
 /* Estilo para el contenedor <pre> */
@@ -2724,7 +2715,8 @@ pre {
     white-space: pre-wrap; /* Asegura que el texto se envuelva si es necesario */
     word-wrap: break-word; /* Rompe las palabras largas si es necesario */
     line-height: 1.5; /* Espaciado de línea para mejorar la legibilidad */
-    font-family: "Courier New", Courier, monospace; /* Fuente de ancho fijo para alineación de código */
+    font-family: "Courier New", Courier, monospace;
+    width: 100%;
 }
 
 /* Estilo para el elemento <code> dentro de <pre> */
@@ -3843,16 +3835,8 @@ html {
     align-items: flex-start;
   }
 
-  .lg\:overflow-x-auto{
-    overflow-x: auto;
-  }
-
   .lg\:overflow-x-hidden{
     overflow-x: hidden;
-  }
-
-  .lg\:overflow-x-scroll{
-    overflow-x: scroll;
   }
 
   .lg\:px-8{

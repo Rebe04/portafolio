@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use App\Models\ContactInfo;
 use App\Models\ContactRequest;
 use App\Models\PostCategory;
+use App\Models\Resource;
+use App\Models\ResourceCategory;
 use App\Models\Review;
 use App\Models\Service;
 use App\Models\ServiceCategory;
@@ -43,5 +45,7 @@ class DatabaseSeeder extends Seeder
         $this->call(TestimonialSeeder::class);
         Review::factory(20)->create();
         Skill::factory(6)->create();
+        ResourceCategory::factory(4)->create();
+        $this->call(ResourceSeeder::class);
     }
 }

@@ -19,6 +19,7 @@ return [
     'services' => 'Services',
     'portfolio' => 'Portfolio',
     'blog' => 'Blog',
+    'resources' => 'Resources',
     'contact' => 'Contact',
     'web-developer' => 'Web Developer',
     'myself-main-banner' => 'Software Engineer, Full Stack Web Developer and Designer, skilled in Laravel and MERN. Passionate about the web, coding, and my work.',

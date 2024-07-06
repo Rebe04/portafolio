@@ -16,7 +16,8 @@ pre {
     white-space: pre-wrap; /* Asegura que el texto se envuelva si es necesario */
     word-wrap: break-word; /* Rompe las palabras largas si es necesario */
     line-height: 1.5; /* Espaciado de línea para mejorar la legibilidad */
-    font-family: "Courier New", Courier, monospace; /* Fuente de ancho fijo para alineación de código */
+    font-family: "Courier New", Courier, monospace;
+    @apply w-full /* Fuente de ancho fijo para alineación de código */;
 }
 
 /* Estilo para el elemento <code> dentro de <pre> */

@@ -91,7 +91,6 @@ class PostController extends Controller
         $categories = PostCategory::pluck('name', 'id');
         $tags = Tag::all();
         return view('admin.posts.edit', compact('post', 'categories', 'tags'));
-        return view('admin.posts.edit', compact('post'));
     }
 
     /**

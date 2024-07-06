@@ -19,6 +19,7 @@ return [
     'services' => 'Servicios',
     'portfolio' => 'Portafolio',
     'blog' => 'Blog',
+    'resources' => 'Recursos',
     'contact' => 'Contacto',
     'web-developer' => 'Desarrollador Web',
     'myself-main-banner' => 'Ingeniero de Sistemas, Desarrollador y Diseñador Web Full Stack, Laravel, MERN. Enamorado de la web, del código y de mi trabajo.',
