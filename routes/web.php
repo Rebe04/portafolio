@@ -30,7 +30,7 @@ Route::get('blog/{post}', [PostController::class, 'show'])->name('posts.show');
 Route::get('tags/{tag}', [TagController::class, 'show'])->name('tags.show');
 Route::get('post-categories/{postCategory}', [PostCategoryController::class, 'show'])->name('post-categories.show');
 Route::get('blog', [PostController::class, 'index'])->name('posts.index');
-Route::get('resources', [ResourceController::class, 'index'])->name('resources.index');
+Route::get('resources-es', [ResourceController::class, 'index'])->name('resources.index');
 Route::get('resources/{resource}', [ResourceController::class, 'show'])->name('resources.show');
 Route::post('contact', [ContactController::class, 'store'])->name('contact.create');
 Route::post('newsletter', [ContactController::class, 'newsLetter'])->name('newsletter');

@@ -8,8 +8,7 @@ use Illuminate\Http\Request;
 class ResourceController extends Controller
 {
     public function index(){
-        $resources = Resource::first();
-        return view('resources.index', compact('resources'));
+        return view('resources.index');
     }
 
     public function show(Resource $resource){
