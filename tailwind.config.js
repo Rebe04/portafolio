@@ -9,6 +9,108 @@ module.exports = {
         "./storage/framework/views/*.php",
         "./resources/views/**/*.blade.php",
     ],
+    safelist: [
+        {
+            pattern: /bg-(red|gray|white|blue|orange|light|dark|dots)-\d{2,3}/,
+            variants: [
+                "sm",
+                "md",
+                "lg",
+                "xl",
+                "2xl",
+                "dark",
+                "hover",
+                "focus",
+                "active",
+            ],
+        },
+        {
+            pattern:
+                /text-(red|gray|white|blue|orange|light|dark|dots)-(100|200|300|400|500|600|700|800|900)/,
+            variants: [
+                "sm",
+                "md",
+                "lg",
+                "xl",
+                "2xl",
+                "dark",
+                "hover",
+                "focus",
+                "active",
+            ],
+        },
+        {
+            pattern: /h-(\d{1,3})/,
+            variants: [
+                "sm",
+                "md",
+                "lg",
+                "xl",
+                "2xl",
+                "dark",
+                "hover",
+                "focus",
+                "active",
+            ],
+        },
+        {
+            pattern: /w-(\d{1,3})/,
+            variants: [
+                "sm",
+                "md",
+                "lg",
+                "xl",
+                "2xl",
+                "dark",
+                "hover",
+                "focus",
+                "active",
+            ],
+        },
+        {
+            pattern: /p-(\d{1,3})/,
+            variants: [
+                "sm",
+                "md",
+                "lg",
+                "xl",
+                "2xl",
+                "dark",
+                "hover",
+                "focus",
+                "active",
+            ],
+        },
+        {
+            pattern: /m-(\d{1,3})/,
+            variants: [
+                "sm",
+                "md",
+                "lg",
+                "xl",
+                "2xl",
+                "dark",
+                "hover",
+                "focus",
+                "active",
+            ],
+        },
+        {
+            pattern:
+                /(flex|justify|items|block|inline-block|relative|absolute|rounded|shadow|overflow|border|rounded|cursor|overflow|display|hidden|focus|hover|pl|px|py|text|fill|fill|stroke)-/,
+            variants: [
+                "sm",
+                "md",
+                "lg",
+                "xl",
+                "2xl",
+                "dark",
+                "hover",
+                "focus",
+                "active",
+            ],
+        },
+    ],
 
     theme: {
         maxWidth: {
