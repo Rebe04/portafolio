@@ -14,6 +14,7 @@ module.exports = {
         maxWidth: {
             "est-max": "1120px",
             "est-300": "300px",
+            "est-400": "400px",
         },
         extend: {
             borderWidth: {
