@@ -8,7 +8,7 @@
             <div class="w-full mx-auto">
                 <div x-data="{ openTab: 1 }" class="p-8">
                     <div class="w-full mx-auto">
-                        <div class="md:flex items-end justify-between p-est-8 mb-est-8">
+                        <div class="items-end justify-between md:flex p-est-8 mb-est-8">
                             <div class="mb-est-16">
                                 <h1 class="text-4xl text-est-light font-work mb-est-8">
                                     {{ $resource->name }}
@@ -39,7 +39,7 @@
                                 </button>
                                 @if ($resource->js_code)
                                     <button x-on:click="openTab = 3" :class="{ 'bg-est-orange ': openTab === 3 }"
-                                        class="flex flex-1 items-center px-4 py-2 transition-all duration-300 rounded-l-none rounded-r-md text-est-light focus:outline-none"><i
+                                        class="flex items-center flex-1 px-4 py-2 transition-all duration-300 rounded-l-none rounded-r-md text-est-light focus:outline-none"><i
                                             class="fab fa-js mr-est-4"></i> JS
                                     </button>
                                 @endif
@@ -47,10 +47,10 @@
                         </div>
 
                         <div x-show="openTab === 1"
-                            class="p-4 transition-all duration-1000 border-est-0.5 border-gray-600 bg-est-dark-three rounded-lg">
-                            <div class="mx-auto overflow-hidden rounded-md">
-                                {!! $resource->html_code !!}
-                            </div>
+                            class="p-4 transition-all duration-1000 border-est-0.5 border-gray-600 bg-est-dark-three w-full h-[750px] overflow-auto rounded-lg">
+                            {!! $resource->html_code !!}
+
+
 
                         </div>
 
