@@ -1,21 +1,19 @@
-const defaultTheme = require("tailwindcss/defaultTheme");
 const plugin = require("tailwindcss/plugin");
 
-/** @type {import('tailwindcss').Config} */
 module.exports = {
+    purge: false,
     content: [
         "./vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php",
         "./vendor/laravel/jetstream/**/*.blade.php",
         "./storage/framework/views/*.php",
         "./resources/views/**/*.blade.php",
+        "./resources/views/components/**/*.blade.php", // Añadir rutas adicionales si es necesario
+        "./app/Http/Livewire/**/*.php", // Añadir otras rutas relevantes
     ],
-
     theme: {
         maxWidth: {
             "est-max": "1120px",
             "est-300": "300px",
-            "est-400": "400px",
-            "est-500": "500px",
         },
         extend: {
             borderWidth: {
@@ -128,7 +126,6 @@ module.exports = {
             },
         },
     },
-
     plugins: [
         require("@tailwindcss/forms"),
         require("@tailwindcss/typography"),
@@ -142,7 +139,7 @@ module.exports = {
                     /* Firefox */
                     "scrollbar-width": "none",
 
-                    /* Safari and Chrome */
+                    /* Safari y Chrome */
                     "&::-webkit-scrollbar": {
                         display: "none",
                     },

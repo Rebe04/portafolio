@@ -1,4 +1,7 @@
 <x-app-layout>
+    @section('tailwind')
+        <script src="https://cdn.tailwindcss.com"></script>
+    @endsection
     <div class="mx-est-16 sm:mx-est-72 md:mx-est-104 lg:mx-est-84 xl:mx-auto max-w-est-max">
         <div class="py-est-80">
             <div class="text-est-blue mb-est-24">
@@ -49,9 +52,6 @@
                         <div x-show="openTab === 1"
                             class="p-4 transition-all duration-1000 border-est-0.5 border-gray-600 bg-est-dark-three w-full h-[750px] overflow-auto rounded-lg">
                             {!! $resource->html_code !!}
-
-
-
                         </div>
 
                         <div x-show="openTab === 2"

@@ -28,9 +28,12 @@
 3. Use a more readable tab size.
 4. Use the user's configured `sans` font-family by default.
 5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
 */
 
-html {
+html,
+:host {
   line-height: 1.5; /* 1 */
   -webkit-text-size-adjust: 100%; /* 2 */
   -moz-tab-size: 4; /* 3 */
@@ -38,6 +41,8 @@ html {
      tab-size: 4; /* 3 */
   font-family: Roboto, sans-serif; /* 4 */
   font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
 }
 
 /*
@@ -104,8 +109,10 @@ strong {
 }
 
 /*
-1. Use the user's configured `mono` font family by default.
-2. Correct the odd `em` font sizing in all browsers.
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
 */
 
 code,
@@ -113,7 +120,9 @@ kbd,
 samp,
 pre {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
-  font-size: 1em; /* 2 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
 }
 
 /*
@@ -168,9 +177,12 @@ optgroup,
 select,
 textarea {
   font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
   font-size: 100%; /* 1 */
   font-weight: inherit; /* 1 */
   line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
   color: inherit; /* 1 */
   margin: 0; /* 2 */
   padding: 0; /* 3 */
@@ -191,9 +203,9 @@ select {
 */
 
 button,
-[type='button'],
-[type='reset'],
-[type='submit'] {
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
   -webkit-appearance: button; /* 1 */
   background-color: transparent; /* 2 */
   background-image: none; /* 2 */
@@ -302,6 +314,14 @@ ul,
 menu {
   list-style: none;
   margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+
+dialog {
   padding: 0;
 }
 
@@ -1032,9 +1052,6 @@ select{
   white-space: nowrap;
   border-width: 0;
 }
-.visible{
-  visibility: visible;
-}
 .fixed{
   position: fixed;
 }
@@ -1328,14 +1345,8 @@ select{
 .mt-est-80{
   margin-top: 80px;
 }
-.mr-4{
-  margin-right: 1rem;
-}
 .block{
   display: block;
-}
-.inline-block{
-  display: inline-block;
 }
 .inline{
   display: inline;
@@ -1382,6 +1393,12 @@ select{
 .h-9{
   height: 2.25rem;
 }
+.h-\[600px\]{
+  height: 600px;
+}
+.h-\[750px\]{
+  height: 750px;
+}
 .h-auto{
   height: auto;
 }
@@ -1426,33 +1443,6 @@ select{
 }
 .h-full{
   height: 100%;
-}
-.h-1\/2{
-  height: 50%;
-}
-.h-1\/4{
-  height: 25%;
-}
-.h-96{
-  height: 24rem;
-}
-.h-28{
-  height: 7rem;
-}
-.h-\[750px\]{
-  height: 750px;
-}
-.h-\[400px\]{
-  height: 400px;
-}
-.h-\[740px\]{
-  height: 740px;
-}
-.h-\[730px\]{
-  height: 730px;
-}
-.h-\[710px\]{
-  height: 710px;
 }
 .max-h-screen{
   max-height: 100vh;
@@ -1523,6 +1513,9 @@ select{
 .w-\[320px\]{
   width: 320px;
 }
+.w-\[450px\]{
+  width: 450px;
+}
 .w-auto{
   width: auto;
 }
@@ -1553,9 +1546,6 @@ select{
 .w-full{
   width: 100%;
 }
-.w-\[300px\]{
-  width: 300px;
-}
 .min-w-0{
   min-width: 0px;
 }
@@ -1568,23 +1558,11 @@ select{
 .flex-none{
   flex: none;
 }
-.flex-initial{
-  flex: 0 1 auto;
-}
 .flex-shrink-0{
   flex-shrink: 0;
 }
-.flex-shrink{
-  flex-shrink: 1;
-}
 .shrink-0{
   flex-shrink: 0;
-}
-.flex-grow{
-  flex-grow: 1;
-}
-.flex-grow-0{
-  flex-grow: 0;
 }
 .border-collapse{
   border-collapse: collapse;
@@ -1780,9 +1758,6 @@ select{
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.whitespace-nowrap{
-  white-space: nowrap;
-}
 .rounded{
   border-radius: 0.25rem;
 }
@@ -1821,10 +1796,6 @@ select{
 .rounded-t-none{
   border-top-left-radius: 0px;
   border-top-right-radius: 0px;
-}
-.rounded-t-lg{
-  border-top-left-radius: 0.5rem;
-  border-top-right-radius: 0.5rem;
 }
 .rounded-tr-none{
   border-top-right-radius: 0px;
@@ -2113,9 +2084,6 @@ select{
 .p-est-8{
   padding: 8px;
 }
-.p-10{
-  padding: 2.5rem;
-}
 .px-1{
   padding-left: 0.25rem;
   padding-right: 0.25rem;
@@ -2224,10 +2192,6 @@ select{
   padding-top: 80px;
   padding-bottom: 80px;
 }
-.px-8{
-  padding-left: 2rem;
-  padding-right: 2rem;
-}
 .pb-1{
   padding-bottom: 0.25rem;
 }
@@ -2284,15 +2248,6 @@ select{
 }
 .pt-est-80{
   padding-top: 80px;
-}
-.pl-1{
-  padding-left: 0.25rem;
-}
-.pl-2{
-  padding-left: 0.5rem;
-}
-.pl-5{
-  padding-left: 1.25rem;
 }
 .text-left{
   text-align: left;
@@ -2605,21 +2560,12 @@ select{
   --tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
-.shadow-2xl{
-  --tw-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
-  --tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color);
-  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
-}
 .shadow-est-dark{
   --tw-shadow-color: #222741;
   --tw-shadow: var(--tw-shadow-colored);
 }
 .shadow-est-light{
   --tw-shadow-color: #EDEFFD;
-  --tw-shadow: var(--tw-shadow-colored);
-}
-.shadow-gray-500\/20{
-  --tw-shadow-color: rgb(107 114 128 / 0.2);
   --tw-shadow: var(--tw-shadow-colored);
 }
 .outline-none{
@@ -3380,11 +3326,6 @@ html {
   background-color: transparent;
 }
 
-.hover\:bg-gray-200:hover{
-  --tw-bg-opacity: 1;
-  background-color: rgb(229 231 235 / var(--tw-bg-opacity));
-}
-
 .hover\:text-est-orange:hover{
   --tw-text-opacity: 1;
   color: rgb(251 162 0 / var(--tw-text-opacity));
@@ -3442,12 +3383,6 @@ html {
 
 .hover\:opacity-80:hover{
   opacity: 0.8;
-}
-
-.hover\:shadow-lg:hover{
-  --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
-  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
 
 .hover\:ease-in:hover{
@@ -3524,21 +3459,6 @@ html {
   .dark\:text-gray-500{
     --tw-text-opacity: 1;
     color: rgb(107 114 128 / var(--tw-text-opacity));
-  }
-
-  .dark\:text-gray-100{
-    --tw-text-opacity: 1;
-    color: rgb(243 244 246 / var(--tw-text-opacity));
-  }
-
-  .dark\:text-gray-200{
-    --tw-text-opacity: 1;
-    color: rgb(229 231 235 / var(--tw-text-opacity));
-  }
-
-  .dark\:text-gray-300{
-    --tw-text-opacity: 1;
-    color: rgb(209 213 219 / var(--tw-text-opacity));
   }
 
   .dark\:hover\:bg-gray-700:hover{
