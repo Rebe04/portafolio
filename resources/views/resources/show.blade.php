@@ -50,7 +50,7 @@
                         </div>
 
                         <div x-show="openTab === 1"
-                            class="p-4 transition-all duration-1000 border-est-0.5 border-gray-600 bg-est-dark-three w-full h-[750px] overflow-auto rounded-lg">
+                            class="p-4 transition-all duration-1000 border-est-0.5 border-gray-600 bg-est-dark-three w-full h-auto overflow-auto rounded-lg">
                             {!! $resource->html_code !!}
                         </div>
 
