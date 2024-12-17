@@ -33,8 +33,31 @@
             </div>
         @endif
     </div>
+    <script>
+        function onSubmitForm(event) {
+            event.preventDefault(); // Evita el envío automático del formulario
+            grecaptcha.enterprise.ready(function() {
+                grecaptcha.enterprise.execute('{{ config('services.recaptcha.site_key') }}', {
+                    action: 'submit'
+                }).then(function(token) {
+                    // Inserta el token en el input oculto
+                    document.getElementById('g-recaptcha-response').value = token;
+                    // Envía el formulario manualmente
+                    document.getElementById('contact-form').submit();
+                });
+            });
+        }
+        setInterval(function() {
+            grecaptcha.execute('{{ config('services.recaptcha.site_key') }}', {
+                    action: 'refresh'
+                })
+                .then(function(token) {
+                    document.getElementById('g-recaptcha-response').value = token;
+                });
+        }, 110000);
+    </script>
     <div class="w-full lg:px-est-160">
-        {!! Form::open(['route' => 'contact.create', 'autocomplete' => 'off']) !!}
+        {!! Form::open(['route' => 'contact.create', 'autocomplete' => 'off', 'id' => 'contact-form']) !!}
         <div class="grid grid-cols-2 gap-est-16">
             <div class="flex flex-col col-span-1">
                 {!! Form::text('name', null, [
@@ -43,9 +66,7 @@
                         'border-b-est-0.5 border-transparent border-b-gray-400 bg-est-dark text-white placeholder:text-gray-400 hover:border-b-est-orange focus:border-b-est-orange focus:border-transparent ckeck-input',
                 ]) !!}
                 @error('name')
-                    <small class="text-red-400">
-                        {{ $message }}
-                    </small>
+                    <small class="text-red-400">{{ $message }}</small>
                 @enderror
             </div>
             <div class="flex flex-col col-span-1">
@@ -55,9 +76,7 @@
                         'border-b-est-0.5 border-transparent border-b-gray-400 bg-est-dark text-white placeholder:text-gray-400 hover:border-b-est-orange focus:border-b-est-orange focus:border-transparent ckeck-input',
                 ]) !!}
                 @error('email')
-                    <small class="text-red-400">
-                        {{ $message }}
-                    </small>
+                    <small class="text-red-400">{{ $message }}</small>
                 @enderror
             </div>
             <div class="flex flex-col col-span-2 mt-est-48">
@@ -67,9 +86,7 @@
                         'border-b-est-0.5 border-transparent border-b-gray-400 bg-est-dark text-white placeholder:text-gray-400 hover:border-b-est-orange focus:border-b-est-orange focus:border-transparent ckeck-input',
                 ]) !!}
                 @error('subject')
-                    <small class="text-red-400">
-                        {{ $message }}
-                    </small>
+                    <small class="text-red-400">{{ $message }}</small>
                 @enderror
             </div>
             <div class="flex flex-col col-span-2 mt-est-48">
@@ -79,25 +96,23 @@
                         'h-est-200 border-b-est-0.5 border-transparent border-b-gray-400 bg-est-dark text-white placeholder:text-gray-400 hover:border-b-est-orange focus:border-b-est-orange focus:border-transparent ckeck-input',
                 ]) !!}
                 @error('message')
-                    <small class="text-red-400">
-                        {{ $message }}
-                    </small>
-                @enderror
-            </div>
-            <div class="flex flex-col col-span-2 mt-est-48">
-                {!! NoCaptcha::display() !!}
-                @error('g-recaptcha-response')
                     <small class="text-red-400">{{ $message }}</small>
                 @enderror
             </div>
+            <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
             <div class="flex justify-center col-span-2">
-                {!! Form::submit('Enviar Mensaje', [
+                {!! Form::button('Enviar Mensaje', [
                     'class' =>
                         'bg-est-orange font-normal text-est-20 px-est-32 py-est-16 mt-est-48 rounded-sm border-transparent text-white hover:bg-transparent cursor-pointer hover:border-est-0.5 hover:border-gray-400',
+                    'onclick' => 'onSubmitForm(event)',
                 ]) !!}
             </div>
         </div>
         {!! Form::close() !!}
     </div>
+    @push('modals')
+        <!-- Replace the variables below. -->
+        {{-- {!! NoCaptcha::renderJs() !!} --}}
+        {{-- {!! NoCaptcha::display() !!} --}}
+    @endpush
 </div>
-{!! NoCaptcha::renderJs() !!}
