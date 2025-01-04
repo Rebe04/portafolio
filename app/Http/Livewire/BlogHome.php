@@ -9,7 +9,7 @@ class BlogHome extends Component
 {
     public function render()
     {
-        $posts = Post::all()->take(3);
+        $posts = Post::where('status', 2)->take(3);
         return view('livewire.blog-home', compact('posts'));
     }
 }
