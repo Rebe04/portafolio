@@ -62,6 +62,18 @@
                 });
             ClassicEditor
                 .create(document.querySelector('#content'), {
+                    link: {
+                        decorators: {
+                            openInNewTab: {
+                                mode: 'manual', // Modo manual para permitir la selección del usuario
+                                label: 'Open in new tab', // Texto que aparece en el editor
+                                attributes: {
+                                    target: '_blank', // Atributo que queremos añadir
+                                    rel: 'noopener noreferrer' // Seguridad adicional
+                                }
+                            }
+                        }
+                    },
                     codeBlock: {
                         languages: [{
                                 language: 'css',
