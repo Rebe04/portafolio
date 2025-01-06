@@ -41,6 +41,8 @@ public function store(Request $request)
 
     // Procesamiento del formulario si el reCAPTCHA fue exitoso
     ContactRequest::create($request->only('name', 'email', 'subject', 'message'));
+    $correo = new ContactUsMailable($request->all());
+        Mail::to('e.benitez@estebanbenitez.com')->send($correo);
 
     return redirect()->route('inicio')->with('info', 'Mensaje Enviado con éxito');
 }
