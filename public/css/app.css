@@ -2743,6 +2743,9 @@ select{
   border-radius: 9999px;
 }
 
+a {
+    color: #00a5ef;
+}
 /* Estilo para el contenedor <pre> */
 pre {
     background-color: #2d3253; /* Fondo oscuro para resaltar el código */

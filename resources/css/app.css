@@ -4,6 +4,9 @@
 @tailwind components;
 @tailwind utilities;
 
+a {
+    color: #00a5ef;
+}
 /* Estilo para el contenedor <pre> */
 pre {
     background-color: #2d3253; /* Fondo oscuro para resaltar el código */
