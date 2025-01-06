@@ -8,11 +8,9 @@
     <meta name="Author" lang="es" content="Esteban Benitez">
     <meta name="keywords"
         content="HTML, Desarrollo Web, CSS, JavaScript, Laravel, PHP, Web Developer, Livewire, React, MERN">
-    <meta name="description"
-        content="Ingeniero de Sistemas, Desarrollador y Diseñador Web Full Stack, Laravel, MERN. Enamorado de la web, del código y de mi trabajo">
-    <meta name="robots" content="index, follow">
+    <meta name="description" content="@yield('meta_description', 'Ingeniero de Sistemas, Desarrollador y Diseñador Web Full Stack, Laravel, MERN. Enamorado de la web, del código y de mi trabajo')" <meta name="robots" content="index, follow">
     <meta property="og:image" content="{{ asset('/img/Icon.png') }}" />
-    <title>{{ config('app.name', 'Laravel') }}</title>
+    <title>@yield('title', config('app.name'))</title>
 
     <link rel="shortcut icon" type="image/png" href="{{ asset('/img/Icon.png') }}">
     <link rel="shortcut icon" sizes="192x192" href="{{ asset('/img/Icon.png') }}">

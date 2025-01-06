@@ -1,4 +1,6 @@
 <x-app-layout>
+    @section('title', $post->name)
+    @section('meta_description', $post->extract)
     <article class="mx-est-16 sm:mx-est-72 md:mx-est-104 lg:mx-est-84 xl:mx-auto max-w-est-max">
         <div class="py-est-104">
             <div class="text-center">
